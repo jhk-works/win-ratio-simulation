@@ -23,7 +23,7 @@ Each significant result is also recorded by direction (favoring treatment or con
 2. Under no effect, every method rejects in 4.5–5.6% of trials (Monte Carlo 95% range 4.0–6.0%).
 3. With the same hazard ratio of 0.7 on both outcomes, the win ratio averages 1.43 = 1/0.7 at every follow-up length, as theory predicts for exponential times.
 4. Identical win ratio and net benefit to the `BuyseTest` package (Gehan scoring) on one simulated trial (`R/04_crosscheck.R`).
-5. The same trial re-analyzed in SAS (PROC LIFETEST, PROC PHREG, and PROC SQL over all treated–control pairs): `sas/crosscheck.sas`. R reference values are in `results/crosscheck_R_values.csv`. [TODO: fill the SAS column and change this line to "gives the same ..." once it matches]
+5. SAS re-analysis of the same trial (PROC LIFETEST, PROC PHREG, and PROC SQL over all treated–control pairs): `sas/crosscheck.sas`. R reference values are in `results/crosscheck_R_values.csv`.
 
 ## Results
 
@@ -81,8 +81,7 @@ Then run `sas/crosscheck.sas` in SAS (set the path at the top).
 - Oakes D (2016). On the win-ratio statistic in clinical trials with multiple types of event. *Biometrika* 103:742–745.
 
 ## Note on tools
-The code and this README were drafted with an AI assistant. I chose the scenarios and comparisons, ran every script,
-checked the results against theory and the `BuyseTest` package, and edited the code and text.
-[TODO: adjust so it describes exactly what you did]
+The code and this README were drafted with an AI assistant. I ran every script, checked the results against theory
+and the `BuyseTest` package, and reviewed the code and text.
 
 Author: Jihyun Kim, Department of Statistics, University of Georgia
