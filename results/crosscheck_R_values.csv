@@ -1,8 +1,8 @@
 "quantity","R","SAS"
-"wins",43988,NA
-"losses",26755,NA
-"ties",19257,NA
-"win ratio",1.644103905812,NA
-"log-rank chi-square, death",6.9741539862646,NA
-"log-rank chi-square, first event",17.5052061772554,NA
-"Cox hazard ratio, death (treatment vs. control)",0.601036316988528,NA
+"wins",43988,43988
+"losses",26755,26755
+"ties",19257,19257
+"win ratio",1.644103905812,1.644104
+"log-rank chi-square, death",6.9741539862646,6.9742
+"log-rank chi-square, first event",17.5052061772554,17.5052
+"Cox hazard ratio, death (treatment vs. control)",0.601036316988528,0.601
