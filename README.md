@@ -54,6 +54,57 @@ Numbers below are for independent outcomes (frailty variance 0).
    ratio describes the trial's follow-up as much as the drug, so it should be reported with the planned follow-up and
    with each component analyzed separately.
 
+## Application to real trial data: HF-ACTION
+
+The same methods applied to a public subgroup of the HF-ACTION trial (exercise training vs. usual care in
+heart failure; O'Connor et al., JAMA 2009): 426 high-risk non-ischemic patients, shipped with the CRAN
+package `WR`. The estimand, primary analysis and sensitivity analyses are written out in
+[`sap/HF-ACTION_SAP.md`](sap/HF-ACTION_SAP.md). This is a post hoc subgroup of a finished trial, used to
+show the methods on real data, not a new evaluation of exercise training.
+
+| Analysis | Estimate (95% CI) | p |
+|---|---|---|
+| Win ratio, death then first hospitalization, stratified by age (primary) | 1.26 (1.00, 1.60) | 0.050 |
+| Win ratio, recurrent hospitalizations (last-event-assisted) | 1.32 (1.05, 1.66) | 0.019 |
+| Time to first event, Cox HR | 0.84 (0.67, 1.04) | 0.11 (log-rank) |
+| Death, Cox HR | 0.67 (0.44, 1.02) | 0.060 |
+| First hospitalization, cause-specific Cox HR | 0.83 (0.66, 1.03) | 0.095 |
+
+![HF-ACTION win ratio by follow-up](results/fig3_hfaction_followup.png)
+
+What the real data show, in terms of the simulation findings:
+1. **The effect was larger on death (HR 0.67) than on hospitalization (HR 0.83), and the win ratio gave the
+   smaller p-value (0.050 vs. 0.11 for time to first event).** This is the pattern of finding 2, where an
+   effect concentrated on death favors the win ratio.
+2. **Both components pointed the same way, and the win ratio barely moved with follow-up:** 1.27, 1.29,
+   1.26 and 1.26 when follow-up was cut at 1, 2 and 3 years and at full follow-up, even though the share of
+   pairs decided on death rose from 13% to 31%. This is the stable case of findings 1 and 4; the
+   simulation shows the drift appears only when the components disagree.
+3. **Using every hospitalization rather than the first** moved the estimate from 1.26 to 1.32 and the
+   p-value from 0.050 to 0.019, so with this sample size the choice of win function decides whether the
+   result crosses 0.05. That choice belongs in the analysis plan before the data are seen.
+
+**Interpretation.** In this high-risk subgroup, a patient given exercise training was more likely to have
+the better outcome than a patient on usual care: 49% of treated–control pairs favored exercise and 39%
+favored usual care (win ratio 1.26). The lower limit of the confidence interval sits at 1.00, so the data
+are compatible with anything from no benefit to a moderate one. The direction agrees with the whole
+trial (HR 0.93 for the primary endpoint, 0.89 after covariate adjustment), but a post hoc subgroup of 426
+patients cannot confirm a benefit on its own.
+
+For trial design, three lessons carry over from the simulation to real data:
+- When a treatment is expected to act mainly on mortality, the win ratio can detect an effect that time to
+  first event dilutes, because time to first event is driven by the more frequent hospitalizations.
+- The win function (first hospitalization vs. all hospitalizations) and the follow-up length must be fixed
+  in the analysis plan, since either can move a borderline result across 0.05.
+- The win ratio should be reported with each component (death and hospitalization) so readers can see
+  which outcome drives it.
+
+Validation: win and loss probabilities, CIs and p-values agree with those printed in the `WR` package
+vignette for the same data to within 0.001 (probabilities, p-values) and 0.005 (CI limits). The values are
+not identical (for example p = 0.0501 here vs. 0.0494 in the vignette); the source of that small gap was not
+traced. Full numbers: `results/hfaction_*.csv`. Run with `Rscript R/05_hfaction.R` (needs the `WR` package
+for the data).
+
 ## Limitations
 - Exponential event times with constant hazard ratios; one sample size (300 per arm); two outcomes.
 - Hospitalization is the first hospitalization only; recurrent events are not used.
@@ -63,7 +114,7 @@ Numbers below are for independent outcomes (frailty variance 0).
 - No confidence interval for the win ratio is reported.
 
 ## Reproduce
-Requires R (tested with R 4.5.3) and the packages `survival`, `ggplot2` and `BuyseTest`.
+Requires R (tested with R 4.5.3) and the packages `survival`, `ggplot2` and `BuyseTest` (plus `WR` for the HF-ACTION data; that script was run with R 4.3.3).
 From the project folder:
 
 ```
@@ -71,6 +122,7 @@ Rscript R/01_tests.R          # checks, about 1-2 minutes
 Rscript R/02_run_scenarios.R  # full simulation (seed 2027), writes results/scenarios.csv
 Rscript R/03_figures.R        # figures and the direction table
 Rscript R/04_crosscheck.R     # BuyseTest comparison; exports one trial for SAS
+Rscript R/05_hfaction.R       # HF-ACTION re-analysis (needs the WR package for its data)
 ```
 
 Then run `sas/crosscheck.sas` in SAS (set the path at the top).
@@ -78,10 +130,9 @@ Then run `sas/crosscheck.sas` in SAS (set the path at the top).
 ## References
 - Pocock SJ, et al. (2012). The win ratio: a new approach to the analysis of composite endpoints in clinical trials based on clinical priorities. *European Heart Journal* 33:176–182.
 - Finkelstein DM, Schoenfeld DA (1999). Combining mortality and longitudinal measures in clinical trials. *Statistics in Medicine* 18:1341–1354.
+- O'Connor CM, et al. (2009). Efficacy and safety of exercise training in patients with chronic heart failure: HF-ACTION randomized controlled trial. *JAMA* 301:1439–1450.
+- Mao L, Kim K, Li Y (2022). On recurrent-event win ratio. *Statistical Methods in Medical Research*.
+- Dong G, et al. (2018). The stratified win ratio. *Journal of Biopharmaceutical Statistics* 28:778–796.
 - Oakes D (2016). On the win-ratio statistic in clinical trials with multiple types of event. *Biometrika* 103:742–745.
-
-## Note on tools
-The code and this README were drafted with an AI assistant. I ran every script, checked the results against theory
-and the `BuyseTest` package, and reviewed the code and text.
 
 Author: Jihyun Kim, Department of Statistics, University of Georgia
