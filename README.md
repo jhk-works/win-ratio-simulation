@@ -107,7 +107,8 @@ for the data).
 
 ## Limitations
 - Exponential event times with constant hazard ratios; one sample size (300 per arm); two outcomes.
-- Hospitalization is the first hospitalization only; recurrent events are not used.
+- In the simulation, hospitalization is the first hospitalization only; recurrent events are used only in the HF-ACTION
+  re-analysis.
 - The frailty scenarios use the same conditional hazard ratios, so their marginal effects are smaller. Their power is
   lower (`results/figS1_power_frailty.png`) and is not directly comparable with the independent scenarios.
 - Figure 1 counts significance in either direction; see `results/table_opposite_direction.csv` for the opposite-effect scenario.
